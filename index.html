@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <!-- Dynamic Circle Favicon Script -->
+    <script>
+      (function makeFaviconCircle() {
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYQsPvzHNEtf45xGaC-AkV32AOm8IMEdyCGDMKZS5laA&s=10";
+
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const size = 64;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          // Circle Clipping Path
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+
+          // Draw image inside circle
+          ctx.drawImage(img, 0, 0, size, size);
+
+          // Set created circular image as Favicon
+          let link = document.querySelector("link[rel*='icon']") || document.createElement("link");
+          link.type = "image/png";
+          link.rel = "shortcut icon";
+          link.href = canvas.toDataURL("image/png");
+          document.getElementsByTagName("head")[0].appendChild(link);
+        };
+      })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <div class="min-h-screen lg:flex">
+      <aside class="w-full lg:w-72 bg-slate-900/80 border-b lg:border-b-0 lg:border-r border-slate-800 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-8">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYQsPvzHNEtf45xGaC-AkV32AOm8IMEdyCGDMKZS5laA&s=10" alt="logo" class="w-10 h-10 rounded-full object-cover border border-cyan-500/40" />
+            <div>
+              <h2 class="text-lg font-semibold">Store Admin</h2>
+              <p class="text-sm text-slate-400">Control Center</p>
+            </div>
+          </div>
+
+          <nav class="space-y-2">
+            <a href="#" class="flex items-center gap-3 rounded-xl bg-cyan-500/20 text-cyan-300 px-4 py-3 font-medium transition hover:bg-cyan-500/30">
+              <span></span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <span></span>
+              <span>Orders</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <span></span>
+              <span>Products</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <span></span>
+              <span>Customers</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <span></span>
+              <span>Reports</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <span></span>
+              <span>Settings</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-slate-800 bg-slate-800/70 p-4">
+          <p class="text-sm text-slate-400">Weekly Goal</p>
+          <p class="mt-2 text-xl font-semibold">82% reached</p>
+          <div class="mt-3 h-2 rounded-full bg-slate-700">
+            <div class="h-2 w-[82%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <header class="mb-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-lg shadow-black/20 sm:p-5">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-violet-600 flex items-center justify-center text-2xl">🏬</div>
+              <div>
+                <h1 class="text-2xl font-semibold">Admin Dashboard</h1>
+                <p class="text-sm text-slate-400">Manage your store effectively</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label class="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-400">
+                <span>🔍</span>
+                <input type="text" placeholder="Search" class="w-full bg-transparent outline-none placeholder:text-slate-500 sm:w-40" />
+              </label>
+              <div class="flex items-center gap-2">
+                <button class="rounded-xl border border-slate-700 bg-slate-800 p-2.5 transition hover:bg-slate-700">🛍️</button>
+                <button class="rounded-xl border border-slate-700 bg-slate-800 p-2.5 transition hover:bg-slate-700">🔔</button>
+                <img src="https://techmiresolutions.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F12y2rw7n%2Fproduction%2F15d8943574d61c03a03331389680b8a11c7a92bd-747x1024.jpg%3Frect%3D0%2C14%2C747%2C996%26w%3D600%26h%3D800&w=640&q=75" alt="profile" class="h-10 w-10 rounded-full object-cover ring-2 ring-cyan-500/40" />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="text-xl font-semibold">Overview</h2>
+            <p class="text-sm text-slate-400">Daily performance summary</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button class="rounded-xl bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400">+ Add Product</button>
+            <button class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">Generate Report</button>
+          </div>
+        </section>
+
+        <section class="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm shadow-black/20 transition hover:-translate-y-1 hover:border-cyan-500/40">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="rounded-xl bg-cyan-500/15 p-3 text-cyan-300">📦</div>
+              <span class="text-sm text-emerald-400">+12%</span>
+            </div>
+            <p class="text-sm text-slate-400">Total Orders</p>
+            <h3 class="mt-2 text-3xl font-semibold">1,284</h3>
+          </article>
+
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm shadow-black/20 transition hover:-translate-y-1 hover:border-cyan-500/40">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="rounded-xl bg-emerald-500/15 p-3 text-emerald-300">💵</div>
+              <span class="text-sm text-emerald-400">+8%</span>
+            </div>
+            <p class="text-sm text-slate-400">Total Revenue</p>
+            <h3 class="mt-2 text-3xl font-semibold">$48.2K</h3>
+          </article>
+
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm shadow-black/20 transition hover:-translate-y-1 hover:border-cyan-500/40">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="rounded-xl bg-violet-500/15 p-3 text-violet-300">👤</div>
+              <span class="text-sm text-emerald-400">+5%</span>
+            </div>
+            <p class="text-sm text-slate-400">New Customers</p>
+            <h3 class="mt-2 text-3xl font-semibold">326</h3>
+          </article>
+
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm shadow-black/20 transition hover:-translate-y-1 hover:border-cyan-500/40">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="rounded-xl bg-amber-500/15 p-3 text-amber-300">🧺</div>
+              <span class="text-sm text-slate-400">94 items</span>
+            </div>
+            <p class="text-sm text-slate-400">Products in Stock</p>
+            <h3 class="mt-2 text-3xl font-semibold">1,092</h3>
+          </article>
+        </section>
+
+        <section class="mb-6 grid gap-6 xl:grid-cols-[2fr_1fr]">
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-semibold">Sales Chart</h3>
+                <p class="text-sm text-slate-400">Performance over the last 6 months</p>
+              </div>
+              <span class="rounded-full bg-cyan-500/15 px-3 py-1 text-sm text-cyan-300">+24%</span>
+            </div>
+            <div class="mt-6 flex h-52 items-end gap-3 rounded-2xl bg-slate-950/70 p-4">
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 40%"></div>
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 65%"></div>
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 55%"></div>
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 80%"></div>
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 72%"></div>
+              <div class="flex-1 rounded-t-xl bg-gradient-to-t from-cyan-500 to-blue-400" style="height: 90%"></div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+            <div class="mb-4">
+              <h3 class="text-lg font-semibold">Traffic Source</h3>
+              <p class="text-sm text-slate-400">Audience acquisition split</p>
+            </div>
+            <div class="flex items-center justify-center">
+              <div class="relative flex h-44 w-44 items-center justify-center rounded-full bg-[conic-gradient(#22d3ee_0_35%,#8b5cf6_35%_70%,#f59e0b_70%_100%)]">
+                <div class="flex h-28 w-28 items-center justify-center rounded-full bg-slate-900 text-center text-sm font-semibold">
+                  <div>
+                    <p class="text-cyan-300">35%</p>
+                    <p class="text-slate-400">Organic</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 space-y-2 text-sm text-slate-300">
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>Organic</span><span>35%</span></div>
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-violet-500"></span>Social</span><span>30%</span></div>
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>Ads</span><span>25%</span></div>
+              <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>Direct</span><span>10%</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="mb-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-semibold">Recent Orders</h3>
+              <p class="text-sm text-slate-400">Latest customer purchases</p>
+            </div>
+            <a href="#" class="text-sm text-cyan-300 transition hover:text-cyan-200">View all</a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+              <thead class="text-slate-400">
+                <tr>
+                  <th class="px-3 py-3 font-medium">Order ID</th>
+                  <th class="px-3 py-3 font-medium">Customer</th>
+                  <th class="px-3 py-3 font-medium">Product</th>
+                  <th class="px-3 py-3 font-medium">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-slate-800 text-slate-200">
+                  <td class="px-3 py-3">#1048</td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&q=80" alt="customer" class="h-8 w-8 rounded-full object-cover" />
+                      <span>Sarah Khan</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">Wireless Headphones</td>
+                  <td class="px-3 py-3">07 Jul 2026</td>
+                </tr>
+                <tr class="border-t border-slate-800 text-slate-200">
+                  <td class="px-3 py-3">#1047</td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="customer" class="h-8 w-8 rounded-full object-cover" />
+                      <span>Daniel Reed</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">Smart Watch</td>
+                  <td class="px-3 py-3">06 Jul 2026</td>
+                </tr>
+                <tr class="border-t border-slate-800 text-slate-200">
+                  <td class="px-3 py-3">#1046</td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80" alt="customer" class="h-8 w-8 rounded-full object-cover" />
+                      <span>Aisha Malik</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">Bluetooth Speaker</td>
+                  <td class="px-3 py-3">05 Jul 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mb-6">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-semibold">Featured Products</h3>
+              <p class="text-sm text-slate-400">Popular items currently in stock</p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 lg:grid-cols-3">
+            <article class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition hover:-translate-y-1 hover:border-cyan-500/40">
+              <img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=800&q=80" alt="product" class="h-40 w-full object-cover" />
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-semibold">Ultra Laptop</h4>
+                    <p class="text-sm text-slate-400">Slim and powerful</p>
+                  </div>
+                  <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-300">In Stock</span>
+                </div>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="text-lg font-semibold">$1,299</span>
+                  <button class="text-sm text-cyan-300 transition hover:text-cyan-200">View</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition hover:-translate-y-1 hover:border-cyan-500/40">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="product" class="h-40 w-full object-cover" />
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-semibold">Smart Watch</h4>
+                    <p class="text-sm text-slate-400">Track your fitness</p>
+                  </div>
+                  <span class="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs text-amber-300">Low Stock</span>
+                </div>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="text-lg font-semibold">$249</span>
+                  <button class="text-sm text-cyan-300 transition hover:text-cyan-200">View</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 transition hover:-translate-y-1 hover:border-cyan-500/40">
+              <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80" alt="product" class="h-40 w-full object-cover" />
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-semibold">Noise Cancelling Headphones</h4>
+                    <p class="text-sm text-slate-400">Immersive audio</p>
+                  </div>
+                  <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs text-emerald-300">In Stock</span>
+                </div>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="text-lg font-semibold">$179</span>
+                  <button class="text-sm text-cyan-300 transition hover:text-cyan-200">View</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="border-t border-slate-800 pt-6 text-center text-sm text-slate-400">
+          Built with Tailwind CSS – Your Store Name
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
